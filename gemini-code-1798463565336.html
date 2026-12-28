@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duwaw Community Development Organization (DCDO)</title>
+  <style>
+    :root {
+      --bg: #f7f8f7;
+      --surface: #ffffff;
+      --text: #16201c;
+      --muted: #4d5d56;
+      --accent: #1b5e4a;
+      --accent-soft: #e6f0ec;
+      --border: #dce3df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Ethiopic", Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: var(--accent); text-decoration: none; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-toggle button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.25; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 24px;
+    }
+    .grid .card { margin-top: 0; }
+    .notice {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner { max-width: 1040px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">DCDO</a>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a href="#programs" data-i18n="navPrograms">Programs</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-en" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" id="btn-am" data-lang="am" aria-pressed="false">አማ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p><strong data-i18n="orgName">Duwaw Community Development Organization (DCDO)</strong> — ዱዋው የማህበረሰብ ልማት ድርጅት</p>
+      <h1 data-i18n="heroHeadline">Community-led support for women, gender equality, and children.</h1>
+      <p data-i18n="heroSubheadline">Duwaw Community Development Organization (DCDO) has worked since 2007 to advance dignity, opportunity, and protection for families and communities in Ethiopia.</p>
+      <div class="actions">
+        <a class="btn" href="#contact" data-i18n="ctaPrimary">Partner With Us</a>
+        <a class="btn btn-secondary" href="#programs" data-i18n="ctaSecondary">View Programs</a>
+      </div>
+    </section>
+
+    <section id="about" class="card">
+      <h2 data-i18n="aboutTitle">About Us</h2>
+      <p data-i18n="aboutBody">Founded in 2007, Duwaw Community Development Organization (DCDO) is a community-focused civil society organization committed to strengthening outcomes for women and children. DCDO participates in civil society networks including the Network of Ethiopian Women's Associations (NEWA) and CECOE.</p>
+      <p><strong data-i18n="missionLabel">Mission:</strong> <span data-i18n="missionValue">[Insert leadership-approved mission statement.]</span></p>
+      <p><strong data-i18n="visionLabel">Vision:</strong> <span data-i18n="visionValue">[Insert leadership-approved vision statement.]</span></p>
+      <p><strong data-i18n="govLabel">Registration & Governance:</strong> <span data-i18n="govValue">[Insert current CSO/ACSO license number, geographic scope, and annual report link.]</span></p>
+    </section>
+
+    <section id="programs" class="grid" aria-label="Programs">
+      <article class="card">
+        <h3 data-i18n="progWomenTitle">Women & Gender Equality</h3>
+        <p data-i18n="progWomenBody">Community engagement, awareness, and collaborative initiatives supporting women's rights, leadership, and economic resilience. [Replace with verified project titles.]</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="progChildTitle">Children & Youth</h3>
+        <p data-i18n="progChildBody">Programs focused on child protection, learning support, and safe community environments. [Replace with verified project titles.]</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="progNetTitle">Network & Institutional Partnerships</h3>
+        <p data-i18n="progNetBody">Coordinated learning and advocacy alongside peer CSOs, donors, and local authorities.</p>
+      </article>
+    </section>
+
+    <section id="contact" class="card">
+      <h2 data-i18n="contactTitle">Contact</h2>
+      <p><strong data-i18n="contactPersonLabel">Focal Contact:</strong> <span data-i18n="contactPersonValue">Dirshaye Nigussie</span></p>
+      <p><strong data-i18n="contactEmailLabel">Directory Email:</strong> du-cdo@yahoo.com <span data-i18n="contactEmailNote">(migrate to an organization domain address such as info@dcdo-ethiopia.org once configured)</span></p>
+      <p><strong data-i18n="contactAddrLabel">Office Address & Phone:</strong> <span data-i18n="contactAddrValue">[Insert verified city/sub-city/kebele, street details, and phone number.]</span></p>
+      <div class="notice">
+        <strong data-i18n="fraudLabel">Anti-Fraud Notice:</strong>
+        <span data-i18n="fraudBody">DCDO does not charge fees for employment, grants, scholarships, or assistance.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner" data-i18n="footerText">
+      Duwaw Community Development Organization (DCDO) • [Add Copyright Year & Privacy Notice]
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Duwaw Community Development Organization (DCDO)",
+        navAbout: "About",
+        navPrograms: "Programs",
+        navContact: "Contact",
+        orgName: "Duwaw Community Development Organization (DCDO)",
+        heroHeadline: "Community-led support for women, gender equality, and children.",
+        heroSubheadline: "Duwaw Community Development Organization (DCDO) has worked since 2007 to advance dignity, opportunity, and protection for families and communities in Ethiopia.",
+        ctaPrimary: "Partner With Us",
+        ctaSecondary: "View Programs",
+        aboutTitle: "About Us",
+        aboutBody: "Founded in 2007, Duwaw Community Development Organization (DCDO) is a community-focused civil society organization committed to strengthening outcomes for women and children. DCDO participates in civil society networks including the Network of Ethiopian Women's Associations (NEWA) and CECOE.",
+        missionLabel: "Mission:",
+        missionValue: "[Insert leadership-approved mission statement.]",
+        visionLabel: "Vision:",
+        visionValue: "[Insert leadership-approved vision statement.]",
+        govLabel: "Registration & Governance:",
+        govValue: "[Insert current CSO/ACSO license number, geographic scope, and annual report link.]",
+        progWomenTitle: "Women & Gender Equality",
+        progWomenBody: "Community engagement, awareness, and collaborative initiatives supporting women's rights, leadership, and economic resilience. [Replace with verified project titles.]",
+        progChildTitle: "Children & Youth",
+        progChildBody: "Programs focused on child protection, learning support, and safe community environments. [Replace with verified project titles.]",
+        progNetTitle: "Network & Institutional Partnerships",
+        progNetBody: "Coordinated learning and advocacy alongside peer CSOs, donors, and local authorities.",
+        contactTitle: "Contact",
+        contactPersonLabel: "Focal Contact:",
+        contactPersonValue: "Dirshaye Nigussie",
+        contactEmailLabel: "Directory Email:",
+        contactEmailNote: "(migrate to an organization domain address such as info@dcdo-ethiopia.org once configured)",
+        contactAddrLabel: "Office Address & Phone:",
+        contactAddrValue: "[Insert verified city/sub-city/kebele, street details, and phone number.]",
+        fraudLabel: "Anti-Fraud Notice:",
+        fraudBody: "DCDO does not charge fees for employment, grants, scholarships, or assistance.",
+        footerText: "Duwaw Community Development Organization (DCDO) • [Add Copyright Year & Privacy Notice]"
+      },
+      am: {
+        title: "ዱዋው የማህበረሰብ ልማት ድርጅት (DCDO)",
+        navAbout: "ስለ እኛ",
+        navPrograms: "ፕሮግራሞች",
+        navContact: "ያግኙን",
+        orgName: "ዱዋው የማህበረሰብ ልማት ድርጅት (DCDO)",
+        heroHeadline: "ለሴቶች፣ ለሥርዓተ-ጾታ እኩልነት እና ለሕጻናት የሚሰጥ በማህበረሰብ የተመሠረተ ድጋፍ።",
+        heroSubheadline: "ዱዋው የማህበረሰብ ልማት ድርጅት (DCDO) ከ2007 እ.ኤ.አ. ጀምሮ በኢትዮጵያ ለቤተሰቦችና ለማህበረሰቦች ክብርን፣ እድልንና ጥበቃን ለማጠናከር ይሠራል።",
+        ctaPrimary: "አብረውን ይሥሩ",
+        ctaSecondary: "ፕሮግራሞችን ይመልከቱ",
+        aboutTitle: "ስለ እኛ",
+        aboutBody: "በ2007 እ.ኤ.አ. የተመሠረተው ዱዋው የማህበረሰብ ልማት ድርጅት (DCDO) የሴቶችንና የሕጻናትን ሁኔታ ለማሻሻል የሚተጋ የሲቪል ማህበረሰብ ድርጅት ነው። ድርጅቱ የኢትዮጵያ ሴቶች ማህበራት ኔትወርክ (NEWA) እና CECOEን ጨምሮ በሲቪል ማህበረሰብ መረቦች ውስጥ ይሳተፋል።",
+        missionLabel: "ተልዕኮ፡",
+        missionValue: "[በአመራር የተረጋገጠውን ተልዕኮ ያስገቡ።]",
+        visionLabel: "ራዕይ፡",
+        visionValue: "[በአመራር የተረጋገጠውን ራዕይ ያስገቡ።]",
+        govLabel: "ምዝገባና አስተዳደር፡",
+        govValue: "[ወቅታዊ የሲቪል ማህበረሰብ ድርጅቶች ፈቃድ ቁጥር፣ የአሠራር ክልል እና የዓመታዊ ሪፖርት አገናኝ ያስገቡ።]",
+        progWomenTitle: "ሴቶችና የሥርዓተ-ጾታ እኩልነት",
+        progWomenBody: "የሴቶችን መብት፣ አመራር እና ኢኮኖሚያዊ ጥንካሬ የሚደግፉ የማህበረሰብ ተሳትፎ፣ ግንዛቤ ማስጨበጫ እና የትብብር ሥራዎች። [የተረጋገጡ የፕሮጀክት ስሞችን ያስገቡ።]",
+        progChildTitle: "ሕጻናትና ወጣቶች",
+        progChildBody: "የሕጻናት ጥበቃን፣ የትምህርት ድጋፍን እና ደህንነቱ የተጠበቀ የማህበረሰብ አካባቢን የሚያተኩሩ ፕሮግራሞች። [የተረጋገጡ የፕሮጀክት ስሞችን ያስገቡ።]",
+        progNetTitle: "የመረብና የተቋማት ትብብር",
+        progNetBody: "ከሌሎች የሲቪል ማህበረሰብ ድርጅቶች፣ ከለጋሾች እና ከአካባቢ አስተዳደሮች ጋር የተቀናጀ ትምህርትና ጥብቅና።",
+        contactTitle: "ያግኙን",
+        contactPersonLabel: "ተጠሪ፡",
+        contactPersonValue: "ድርሻዬ ንጉሤ (Dirshaye Nigussie)",
+        contactEmailLabel: "የማውጫ ኢሜይል፡",
+        contactEmailNote: "(የድርጅቱ ጎራ ኢሜይል እንደ info@dcdo-ethiopia.org ሲዘጋጅ ይቀይሩ)",
+        contactAddrLabel: "የቢሮ አድራሻና ስልክ፡",
+        contactAddrValue: "[የተረጋገጠ ከተማ/ክፍለ ከተማ/ቀበሌ፣ የመንገድ ዝርዝር እና ስልክ ቁጥር ያስገቡ።]",
+        fraudLabel: "የማጭበርበር መከላከያ ማሳሰቢያ፡",
+        fraudBody: "DCDO ለቅጥር፣ ለእርዳታ፣ ለነፃ ትምህርት ወይም ለድጋፍ ምንም ዓይነት ክፍያ አይጠይቅም።",
+        footerText: "ዱዋው የማህበረሰብ ልማት ድርጅት (DCDO) • [የቅጂ መብት ዓመት እና የግላዊነት ማሳሰቢያ ያክሉ]"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.title = dict.title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll(".lang-toggle button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+
+      try { localStorage.setItem("dcdo_lang", lang); } catch (_) {}
+    }
+
+    document.querySelectorAll(".lang-toggle button").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    let initialLang = "en";
+    try {
+      const saved = localStorage.getItem("dcdo_lang");
+      if (saved === "en" || saved === "am") initialLang = saved;
+    } catch (_) {}
+    applyLanguage(initialLang);
+  </script>
+</body>
+</html>
